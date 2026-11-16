@@ -57,7 +57,7 @@ class PokemonLocalDataSource {
     return row.read(count) ?? 0;
   }
 
-  /// Guarda una página de forma ATÓMICA (RNF-RES-04, PS-06, PS-07):
+  /// Guarda una página de forma ATÓMICA:
   ///
   /// 1. upsert de Pokémon y tipos por clave primaria (sin duplicados);
   /// 2. reemplazo de las relaciones de los Pokémon de la página;

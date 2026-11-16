@@ -6,7 +6,6 @@ enum IndicatorKind { verifying, online, offline, serviceUnavailable, syncing }
 
 /// Datos de presentación del indicador global. Compone las dos dimensiones
 /// (disponibilidad + sincronización) con el origen y la vigencia de los datos
-/// (IND-04, §7.4).
 class IndicatorData {
   const IndicatorData({
     required this.kind,

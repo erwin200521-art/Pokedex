@@ -66,7 +66,7 @@ class Favorites extends Table {
   Set<Column> get primaryKey => {pokemonId};
 }
 
-/// Estado de sincronización por recurso (PS-09, PS-07). `cursor` es el offset
+/// Estado de sincronización por recurso. `cursor` es el offset
 /// de la próxima página: permite reanudar tras una interrupción.
 @DataClassName('SyncMetadataRow')
 class SyncMetadataEntries extends Table {

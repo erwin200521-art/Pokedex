@@ -12,11 +12,11 @@ import 'sync_task.dart';
 /// Orquesta la sincronización remoto → local de todas las [SyncTask].
 ///
 /// * Se dispara al iniciar, al recuperar conectividad, de forma periódica y
-///   manualmente (PS-04, OF-20).
+///   manualmente .
 /// * Evita ejecuciones concurrentes: una segunda solicitud comparte el Future
-///   de la que está en curso (RNF-RES-03).
+///   de la que está en curso.
 /// * Ante un fallo programa reintentos automáticos con backoff exponencial y
-///   límite máximo (RNF-RES-02, D3 §3.2); después espera a un evento
+///   límite máximo; después espera a un evento
 ///   (reconexión, periodo o acción manual).
 /// * No bloquea la UI: todo es asíncrono y la UI solo observa la base local.
 class SyncCoordinator {

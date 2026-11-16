@@ -46,8 +46,7 @@ final class CatalogError extends CatalogUiState {
 /// Combina la base local (fuente de la UI) con el estado de conectividad y de
 /// sincronización. Función pura: se prueba sin Flutter.
 ///
-/// * Con datos locales SIEMPRE se muestran, sea cual sea el estado de la red
-///   (OF-05, OF-04): los fallos remotos no ocultan datos válidos.
+/// * Con datos locales SIEMPRE se muestran, sea cual sea el estado de la red: los fallos remotos no ocultan datos válidos.
 /// * Sin datos locales, el estado explica por qué (descargando, offline, error).
 CatalogUiState resolveCatalogState({
   required AsyncValue<List<Pokemon>> catalog,
