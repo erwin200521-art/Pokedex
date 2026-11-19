@@ -4,10 +4,14 @@ import 'package:http/http.dart' as http;
 
 import 'config/app_config.dart';
 import 'database/app_database.dart';
+import 'database/drift_database_inspector.dart';
+import 'database/drift_preferences_store.dart';
 import 'database/drift_sync_metadata_store.dart';
+import 'debug/database_inspector.dart';
 import 'network/api_simulation.dart';
 import 'network/connectivity_monitor.dart';
 import 'network/graphql_client.dart';
+import 'preferences/preferences_store.dart';
 import 'sync/sync_coordinator.dart';
 import 'sync/sync_metadata.dart';
 import 'sync/sync_state.dart';
@@ -53,6 +57,15 @@ final connectivityMonitorProvider = Provider<ConnectivityMonitor>((ref) {
 
 final syncMetadataStoreProvider = Provider<SyncMetadataStore>((ref) {
   return DriftSyncMetadataStore(ref.watch(appDatabaseProvider));
+});
+
+final preferencesStoreProvider = Provider<PreferencesStore>((ref) {
+  return DriftPreferencesStore(ref.watch(appDatabaseProvider));
+});
+
+/// Herramienta de depuración (PA-13, PA-16): conteos y alteración controlada.
+final databaseInspectorProvider = Provider<DatabaseInspector>((ref) {
+  return DriftDatabaseInspector(ref.watch(appDatabaseProvider));
 });
 
 /// Tareas de sincronización registradas por las funcionalidades. Por defecto

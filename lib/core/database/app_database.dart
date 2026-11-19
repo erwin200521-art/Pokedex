@@ -17,7 +17,18 @@ part 'app_database.g.dart';
     Pokemons,
     ElementTypes,
     PokemonTypeLinks,
+    PokemonStats,
+    Abilities,
+    PokemonAbilities,
+    Moves,
+    PokemonMoves,
+    Evolutions,
+    TypeEfficacies,
     Favorites,
+    TriviaResults,
+    TriviaAnswers,
+    Achievements,
+    UserPreferences,
     SyncMetadataEntries,
   ],
 )
@@ -27,15 +38,54 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'pokedex'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) => m.createAll(),
         // Política de migraciones (PS-10): cada cambio de esquema incrementa
         // `schemaVersion` y añade aquí un paso `if (from < N)`. Las tablas del
-        // catálogo son re-descargables; Favorites y trivia NUNCA se recrean.
-        onUpgrade: (m, from, to) async {},
+        // catálogo son re-descargables; Favorites, trivia, logros y
+        // preferencias NUNCA se recrean ni se borran.
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.addColumn(pokemons, pokemons.speciesId);
+            await m.addColumn(pokemons, pokemons.isDefault);
+            await m.addColumn(pokemons, pokemons.generation);
+            await m.addColumn(pokemons, pokemons.baseStatTotal);
+            await m.addColumn(pokemons, pokemons.eggGroups);
+            await m.addColumn(pokemons, pokemons.detailSyncedAt);
+            await m.createTable(pokemonStats);
+            await m.createTable(abilities);
+            await m.createTable(pokemonAbilities);
+            await m.createTable(moves);
+            await m.createTable(pokemonMoves);
+            await m.createTable(evolutions);
+            await m.createTable(typeEfficacies);
+            await m.createTable(triviaResults);
+            await m.createTable(triviaAnswers);
+            await m.createTable(achievements);
+            await m.createTable(userPreferences);
+            await customStatement(
+              'CREATE INDEX IF NOT EXISTS idx_pokemons_generation '
+              'ON pokemons (generation)',
+            );
+            await customStatement(
+              'CREATE INDEX IF NOT EXISTS idx_pokemons_total '
+              'ON pokemons (base_stat_total)',
+            );
+            await customStatement(
+              'CREATE INDEX IF NOT EXISTS idx_pokemons_species '
+              'ON pokemons (species_id)',
+            );
+            await customStatement('UPDATE pokemons SET species_id = id');
+            // El catálogo se vuelve a descargar para completar las columnas
+            // nuevas (generación, estadísticas). Los datos del usuario no se tocan.
+            await customStatement(
+              "DELETE FROM sync_metadata_entries WHERE resource_key = 'catalog'",
+            );
+          }
+        },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
         },

@@ -16,4 +16,14 @@ abstract final class AppImageCache {
       maxNrOfCacheObjects: 1500,
     ),
   );
+
+  /// `true` si la imagen ya está en la caché de disco (sirve sin red, OF-08).
+  static Future<bool> isCached(String url) async {
+    try {
+      final info = await instance.getFileFromCache(url);
+      return info != null;
+    } catch (_) {
+      return false;
+    }
+  }
 }
