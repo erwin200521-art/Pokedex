@@ -10,7 +10,9 @@ import 'package:pokedex/core/sync/retry_policy.dart';
 import 'package:pokedex/core/sync/sync_metadata.dart';
 import 'package:pokedex/features/pokemon/data/datasources/pokemon_local_data_source.dart';
 import 'package:pokedex/features/pokemon/data/datasources/pokemon_remote_data_source.dart';
+import 'package:pokedex/features/pokemon/data/dtos/pokemon_detail_dto.dart';
 import 'package:pokedex/features/pokemon/data/dtos/pokemon_dto.dart';
+import 'package:pokedex/features/pokemon/data/dtos/type_efficacy_dto.dart';
 import 'package:pokedex/features/pokemon/data/sync/catalog_sync_task.dart';
 
 /// Remoto falso: genera [total] Pokémon y puede fallar en un offset concreto.
@@ -37,11 +39,19 @@ class FakeRemote implements PokemonRemoteDataSource {
           height: 10,
           weight: 100,
           types: [
-            PokemonTypeDto(typeId: id % 3 + 1, name: 'type-${id % 3 + 1}', slot: 1),
+            PokemonTypeDto(
+                typeId: id % 3 + 1, name: 'type-${id % 3 + 1}', slot: 1),
           ],
         ),
     ];
   }
+
+  @override
+  Future<PokemonDetailDto> fetchDetail(int pokemonId) =>
+      throw UnimplementedError('no se usa en estas pruebas');
+
+  @override
+  Future<List<TypeEfficacyDto>> fetchTypeEfficacies() async => const [];
 }
 
 void main() {
@@ -84,10 +94,12 @@ void main() {
     expect(firstCount, 250);
     expect(await local.countPokemon(), 250);
     expect(await linkCount(), firstLinks);
-    expect((await store.read(CatalogSyncTask.key))!.status, SyncStatus.completed);
+    expect(
+        (await store.read(CatalogSyncTask.key))!.status, SyncStatus.completed);
   });
 
-  test('PA-09/PS-07: tras una interrupción conserva lo guardado y reanuda', () async {
+  test('PA-09/PS-07: tras una interrupción conserva lo guardado y reanuda',
+      () async {
     final failing = buildTask(FakeRemote(250, failAtOffset: 100));
     await expectLater(failing.run(), throwsA(isA<NetworkException>()));
 
@@ -102,10 +114,12 @@ void main() {
 
     expect(resumingRemote.requestedOffsets.first, 100);
     expect(await local.countPokemon(), 250);
-    expect((await store.read(CatalogSyncTask.key))!.status, SyncStatus.completed);
+    expect(
+        (await store.read(CatalogSyncTask.key))!.status, SyncStatus.completed);
   });
 
-  test('PS-03: un catálogo completo vuelve a sincronizarse al quedar desactualizado',
+  test(
+      'PS-03: un catálogo completo vuelve a sincronizarse al quedar desactualizado',
       () async {
     var now = DateTime.now();
     final task = buildTask(FakeRemote(10), clock: () => now);
@@ -120,7 +134,8 @@ void main() {
     expect(await task.needsSync(), isTrue);
   });
 
-  test('OF-19: un dato local alterado se restaura con la versión remota', () async {
+  test('OF-19: un dato local alterado se restaura con la versión remota',
+      () async {
     final task = buildTask(FakeRemote(10));
     await task.run();
 
@@ -131,7 +146,8 @@ void main() {
     // sobrescribe con el dato remoto, que siempre prevalece.
     await task.run();
 
-    final row = await (db.select(db.pokemons)..where((t) => t.id.equals(3))).getSingle();
+    final row = await (db.select(db.pokemons)..where((t) => t.id.equals(3)))
+        .getSingle();
     expect(row.name, 'pokemon-3');
   });
 }

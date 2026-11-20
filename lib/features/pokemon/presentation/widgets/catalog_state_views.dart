@@ -84,6 +84,25 @@ class CatalogEmptyView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final offline = reason == CatalogEmptyReason.offlineNoData;
+    if (reason == CatalogEmptyReason.noResults) {
+      return _StateScaffold(
+        children: [
+          Icon(
+            Icons.search_off_outlined,
+            size: 64,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            AppStrings.noResultsTitle,
+            style: theme.textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          const Text(AppStrings.noResultsHint, textAlign: TextAlign.center),
+        ],
+      );
+    }
     return _StateScaffold(
       children: [
         Icon(

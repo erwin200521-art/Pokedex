@@ -57,4 +57,101 @@ abstract final class AppStrings {
   static String remoteUpdated(String time) =>
       'Datos remotos · actualizado $time';
   static const String neverSynced = 'Datos locales · sin sincronizar aún';
+
+  // Navegación
+  static const String tabCatalog = 'Catálogo';
+  static const String tabFavorites = 'Favoritos';
+  static const String tabTrivia = 'Trivia';
+  static const String tabSettings = 'Ajustes';
+
+  // Búsqueda y filtros (RF-CAT-03, RF-FIL)
+  static const String searchHint = 'Buscar por nombre o número';
+  static const String clearSearch = 'Borrar búsqueda';
+  static const String filters = 'Filtros';
+  static const String filterType = 'Tipo';
+  static const String filterGeneration = 'Generación';
+  static const String filterAll = 'Todos';
+  static const String sortBy = 'Ordenar por';
+  static const String sortNumber = 'Número';
+  static const String sortName = 'Nombre';
+  static const String sortTotal = 'Total de estadísticas';
+  static const String sortWeight = 'Peso';
+  static const String ascending = 'Ascendente';
+  static const String descending = 'Descendente';
+  static const String clearFilters = 'Limpiar filtros';
+  static const String apply = 'Aplicar';
+  static const String noResultsTitle = 'Sin resultados';
+  static const String noResultsHint =
+      'Ningún Pokémon coincide con la búsqueda o los filtros.';
+  static String generationLabel(int g) => 'Generación $g';
+  static String partialCatalog(int n) =>
+      'Catálogo parcial: $n Pokémon descargados. Los resultados pueden estar incompletos.';
+
+  // Favoritos (RF-FAV)
+  static const String addFavorite = 'Añadir a favoritos';
+  static const String removeFavorite = 'Quitar de favoritos';
+  static const String noFavoritesTitle = 'Aún no tienes favoritos';
+  static const String goToCatalog = 'Ir al catálogo';
+  static const String noFavoritesHint =
+      'Toca el corazón de un Pokémon para guardarlo aquí.';
+
+  // Detalle (RF-DET)
+  static const String detailBasicOnly =
+      'Mostrando datos básicos. Conéctate para descargar el detalle completo.';
+  static const String detailRefreshing = 'Actualizando detalle…';
+  static const String detailRefreshFailed =
+      'No se pudo actualizar el detalle; se muestran los datos locales.';
+  static const String baseStats = 'Estadísticas base';
+  static const String total = 'Total';
+  static const String abilities = 'Habilidades';
+  static const String hidden = 'Oculta';
+  static const String evolutions = 'Evoluciones';
+  static const String noEvolution = 'No evoluciona';
+  static const String moves = 'Movimientos';
+  static const String matchups = 'Debilidades y resistencias';
+  static const String weaknesses4 = 'Muy débil (×4)';
+  static const String weaknesses2 = 'Débil (×2)';
+  static const String resist2 = 'Resiste (×0.5)';
+  static const String resist4 = 'Resiste mucho (×0.25)';
+  static const String immune = 'Inmune (×0)';
+  static const String none = 'Ninguno';
+  static const String metadata = 'Datos físicos';
+  static const String height = 'Altura';
+  static const String weightLabel = 'Peso';
+  static const String eggGroups = 'Grupos huevo';
+  static const String forms = 'Formas y variantes';
+  static const String shiny = 'Shiny';
+  static const String normal = 'Normal';
+  static const String share = 'Compartir tarjeta';
+  static const String versionGroup = 'Juego';
+  static const String methodLevelUp = 'Nivel';
+  static const String methodMachine = 'MT/MO';
+  static const String methodTutor = 'Tutor';
+  static const String methodEgg = 'Huevo';
+  static const String orderByLevel = 'Por nivel';
+  static const String orderByName = 'Por nombre';
+  static const String noMoves = 'Sin movimientos para este filtro.';
+  static const String needsSyncForDetail =
+      'Aún no hay datos de movimientos, habilidades y evoluciones sin conexión.';
+  static String levelShort(int level) => 'Nv. $level';
+  static String evoLevel(int level) => 'Nivel $level';
+  static const String evoItem = 'Objeto';
+  static const String evoTrade = 'Intercambio';
+  static const String evoFriendship = 'Amistad';
+  static const String evoTime = 'Hora del día';
+  static const String evoOther = 'Especial';
+  static const String sharing = 'Preparando tarjeta…';
+  static const String shareFailed = 'No se pudo compartir la tarjeta.';
+
+  // Ajustes
+  static const String settings = 'Ajustes';
+  static const String theme = 'Tema';
+  static const String themeSystem = 'Sistema';
+  static const String themeLight = 'Claro';
+  static const String themeDark = 'Oscuro';
+  static const String language = 'Idioma';
+  static const String languageHint = 'Afecta a la trivia (español / inglés).';
+  static const String debugTools = 'Herramientas de depuración';
+  static const String debugToolsHint =
+      'Conteos de la base, simulación de API caída y alteración de datos.';
 }

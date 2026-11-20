@@ -7,6 +7,8 @@ class Pokemon {
     required this.types,
     required this.spriteUrl,
     required this.artworkUrl,
+    this.generation = 0,
+    this.baseStatTotal = 0,
   });
 
   final int id;
@@ -21,6 +23,12 @@ class Pokemon {
   /// Miniatura para el listado.
   final String spriteUrl;
 
-  /// Imagen oficial para el detalle (la usará la entrega final).
+  /// Imagen oficial para el detalle.
   final String artworkUrl;
+
+  /// Generación (1–9); 0 si aún no se conoce.
+  final int generation;
+
+  /// Suma de estadísticas base; 0 si aún no se conoce.
+  final int baseStatTotal;
 }

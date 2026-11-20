@@ -11,9 +11,14 @@ import 'pokemon_card.dart';
 ///   factor de escala del texto (RNF-ACC-04).
 /// Ambos usan constructores `builder`: solo se crean los elementos visibles.
 class PokemonListView extends StatelessWidget {
-  const PokemonListView({required this.pokemon, super.key});
+  const PokemonListView({
+    required this.pokemon,
+    this.heroScope = 'catalog',
+    super.key,
+  });
 
   final List<Pokemon> pokemon;
+  final String heroScope;
 
   static const double _gridBreakpoint = 600;
 
@@ -31,7 +36,7 @@ class PokemonListView extends StatelessWidget {
             itemCount: pokemon.length,
             itemBuilder: (context, index) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: PokemonCard(pokemon: pokemon[index]),
+              child: PokemonCard(pokemon: pokemon[index], heroScope: heroScope),
             ),
           );
         }
@@ -47,7 +52,8 @@ class PokemonListView extends StatelessWidget {
             crossAxisSpacing: 8,
           ),
           itemCount: pokemon.length,
-          itemBuilder: (context, index) => PokemonCard(pokemon: pokemon[index]),
+          itemBuilder: (context, index) =>
+              PokemonCard(pokemon: pokemon[index], heroScope: heroScope),
         );
       },
     );

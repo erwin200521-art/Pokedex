@@ -3,14 +3,26 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/images/app_image_cache.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../favorites/presentation/favorite_button.dart';
 import '../../domain/entities/pokemon.dart';
+import '../pages/pokemon_detail_page.dart';
 import 'type_chip.dart';
 
 /// Tarjeta del listado: número, nombre, imagen y tipos (RF-CAT-01).
 class PokemonCard extends StatelessWidget {
-  const PokemonCard({required this.pokemon, super.key});
+  const PokemonCard({
+    required this.pokemon,
+    this.heroScope = 'catalog',
+    super.key,
+  });
 
   final Pokemon pokemon;
+
+  /// Prefijo del tag Hero: evita etiquetas duplicadas si el mismo Pokémon
+  /// aparece en dos pestañas a la vez (RF-COM-02).
+  final String heroScope;
+
+  static String heroTag(String scope, int id) => '$scope-pokemon-$id';
 
   static const double imageSize = 80;
 
@@ -25,39 +37,60 @@ class PokemonCard extends StatelessWidget {
         pokemon.nationalDexNumber,
         pokemon.types.map(capitalize).toList(),
       ),
-      excludeSemantics: true,
+      container: true,
       child: Card(
         margin: EdgeInsets.zero,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              PokemonImage(url: pokemon.spriteUrl, size: imageSize),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      AppStrings.pokedexNumber(pokemon.nationalDexNumber),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    Text(name, style: theme.textTheme.titleMedium),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => PokemonDetailPage(
+                pokemonId: pokemon.id,
+                heroTag: heroTag(heroScope, pokemon.id),
+              ),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                ExcludeSemantics(
+                  child: Hero(
+                    tag: heroTag(heroScope, pokemon.id),
+                    child:
+                        PokemonImage(url: pokemon.spriteUrl, size: imageSize),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: ExcludeSemantics(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        for (final type in pokemon.types) TypeChip(type: type),
+                        Text(
+                          AppStrings.pokedexNumber(pokemon.nationalDexNumber),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        Text(name, style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            for (final type in pokemon.types)
+                              TypeChip(type: type),
+                          ],
+                        ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+                FavoriteButton(pokemonId: pokemon.id),
+              ],
+            ),
           ),
         ),
       ),
