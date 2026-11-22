@@ -9,7 +9,11 @@ import '../features/pokemon/pokemon_providers.dart';
 List<Override> buildAppOverrides() {
   return [
     syncTasksProvider.overrideWith(
-      (ref) => [ref.watch(catalogSyncTaskProvider)],
+      (ref) => [
+        ref.watch(catalogSyncTaskProvider),
+        ref.watch(typeEfficacySyncTaskProvider),
+        ref.watch(integritySyncTaskProvider),
+      ],
     ),
   ];
 }
