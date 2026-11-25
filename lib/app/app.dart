@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/l10n/app_strings.dart';
 import '../core/providers.dart';
 import '../core/theme/app_theme.dart';
-import '../features/pokemon/presentation/pages/catalog_page.dart';
+import '../core/settings/app_settings.dart';
+import 'home_shell.dart';
 import 'connectivity_shell.dart';
 
 class PokedexApp extends ConsumerWidget {
@@ -21,9 +22,9 @@ class PokedexApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeModeProvider),
       builder: (context, child) => ConnectivityShell(child: child!),
-      home: const CatalogPage(),
+      home: const HomeShell(),
     );
   }
 }
