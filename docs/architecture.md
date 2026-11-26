@@ -62,3 +62,32 @@ El indicador compone ambas más el origen/vigencia de los datos; `offline` y `se
 ## Inyección de dependencias
 
 Riverpod. Todo es sustituible con `ProviderScope(overrides: ...)`: `appDatabaseProvider` (base en memoria en pruebas), `graphQlClientProvider`, `pokemonRemoteDataSourceProvider`, `syncTasksProvider`…
+
+## Entrega final: componentes añadidos
+
+```mermaid
+flowchart LR
+  subgraph features
+    P[pokemon: catálogo · filtros · detalle]
+    F[favorites]
+    T[trivia]
+    S[settings + debug]
+  end
+  subgraph core
+    COORD[SyncCoordinator]
+    PREF[PreferencesStore]
+    INS[DatabaseInspector]
+    DB[(Drift v2)]
+  end
+  P -->|3 SyncTask| COORD
+  P --> DB
+  F --> DB
+  T --> DB
+  S --> PREF --> DB
+  S --> INS --> DB
+```
+
+* `pokemon` registra tres tareas (`catalog`, `type_efficacy`, `integrity`) sin que `core/` conozca la feature.
+* `favorites` y `trivia` escriben solo en tablas de usuario (ADR-0007); `pokemon` las consulta únicamente con subconsultas (`IN (SELECT …)`) para filtrar favoritos.
+* La navegación principal (`app/home_shell.dart`) usa `NavigationBar` + `IndexedStack`; el tema y el idioma salen de `core/settings`.
+* Servicios de dominio puros y probados: `computeMatchups`, `buildEvolutionTree`, `buildQuestions`, `scoreAnswer`, `evaluateAchievements`.
