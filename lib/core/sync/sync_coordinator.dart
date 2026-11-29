@@ -12,11 +12,11 @@ import 'sync_task.dart';
 /// Orquesta la sincronización remoto → local de todas las [SyncTask].
 ///
 /// * Se dispara al iniciar, al recuperar conectividad, de forma periódica y
-///   manualmente .
+///   manualmente (PS-04, OF-20).
 /// * Evita ejecuciones concurrentes: una segunda solicitud comparte el Future
-///   de la que está en curso.
+///   de la que está en curso (RNF-RES-03).
 /// * Ante un fallo programa reintentos automáticos con backoff exponencial y
-///   límite máximo; después espera a un evento
+///   límite máximo (RNF-RES-02, D3 §3.2); después espera a un evento
 ///   (reconexión, periodo o acción manual).
 /// * No bloquea la UI: todo es asíncrono y la UI solo observa la base local.
 class SyncCoordinator {
@@ -64,7 +64,8 @@ class SyncCoordinator {
     _monitor.start();
     _availabilitySub = _monitor.changes.listen((availability) {
       if (availability == ServiceAvailability.online) {
-        unawaited(syncAll(reason: 'conectividad recuperada', resetBackoff: true));
+        unawaited(
+            syncAll(reason: 'conectividad recuperada', resetBackoff: true));
       }
     });
     _periodicTimer = Timer.periodic(
@@ -89,7 +90,8 @@ class SyncCoordinator {
     return _inFlight!;
   }
 
-  Future<SyncOutcome> _run({required bool force, required String reason}) async {
+  Future<SyncOutcome> _run(
+      {required bool force, required String reason}) async {
     _retryTimer?.cancel();
     _retryTimer = null;
 
@@ -112,7 +114,8 @@ class SyncCoordinator {
         return const SyncCompleted();
       }
 
-      appLog('Sync', 'inicio ($reason): ${pending.map((t) => t.resourceKey).join(', ')}');
+      appLog('Sync',
+          'inicio ($reason): ${pending.map((t) => t.resourceKey).join(', ')}');
       _emit(
         SyncState(
           phase: SyncPhase.syncing,
@@ -164,7 +167,7 @@ class SyncCoordinator {
     appLog(
       'Sync',
       'reintento automático $_autoRetryAttempt/${_retryPolicy.maxAttempts} '
-      'en ${delay.inSeconds} s',
+          'en ${delay.inSeconds} s',
     );
     _emit(
       SyncState(
@@ -177,7 +180,8 @@ class SyncCoordinator {
     );
     _retryTimer = Timer(
       delay,
-      () => unawaited(syncAll(reason: 'reintento automático $_autoRetryAttempt')),
+      () =>
+          unawaited(syncAll(reason: 'reintento automático $_autoRetryAttempt')),
     );
     return SyncFailed(failure);
   }

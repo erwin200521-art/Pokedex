@@ -88,7 +88,8 @@ class GraphQlClient implements ServiceHealthProbe {
 
     final status = response.statusCode;
     if (log) {
-      appLog('GraphQL', '← $label HTTP $status en ${stopwatch.elapsedMilliseconds} ms');
+      appLog('GraphQL',
+          '← $label HTTP $status en ${stopwatch.elapsedMilliseconds} ms');
     }
 
     if (status == 429) {

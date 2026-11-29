@@ -34,7 +34,8 @@ void main() {
       expect(data.kind, IndicatorKind.serviceUnavailable);
     });
 
-    test('offline prevalece sobre la sincronización (sin estados contradictorios)',
+    test(
+        'offline prevalece sobre la sincronización (sin estados contradictorios)',
         () {
       final data = buildIndicatorData(
         availability: ServiceAvailability.offline,

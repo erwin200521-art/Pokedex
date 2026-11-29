@@ -12,5 +12,6 @@ void main() {
   imageCache.maximumSize = 300;
   imageCache.maximumSizeBytes = 80 << 20;
 
-  runApp(ProviderScope(overrides: buildAppOverrides(), child: const PokedexApp()));
+  runApp(
+      ProviderScope(overrides: buildAppOverrides(), child: const PokedexApp()));
 }

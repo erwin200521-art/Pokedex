@@ -6,10 +6,10 @@ import '../config/app_config.dart';
 import '../utils/app_log.dart';
 import 'graphql_client.dart';
 
-/// Dimensión 1 del modelo de estados: disponibilidad del servicio.
+/// Dimensión 1 del modelo de estados (D3, §3.1): disponibilidad del servicio.
 ///
 /// Es independiente del estado de sincronización (ver `SyncState`); así se
-/// evitan estados contradictorios como "offline" + "API accesible".
+/// evitan estados contradictorios como "offline" + "API accesible" (§7.4).
 enum ServiceAvailability {
   /// Aún no se ha completado la primera comprobación.
   verifying,
@@ -24,12 +24,12 @@ enum ServiceAvailability {
   serviceUnavailable,
 }
 
-/// Determina la disponibilidad *real* del servicio:
+/// Determina la disponibilidad *real* del servicio (IND-02, OF-11):
 ///
 /// 1. `connectivity_plus` indica si hay alguna interfaz de red.
 /// 2. Si la hay, se hace una consulta GraphQL mínima (`ServiceHealthProbe`).
 ///
-/// Se vuelve a comprobar ante cambios de red (con debounce) y de forma
+/// Se vuelve a comprobar ante cambios de red (con debounce, IND-06) y de forma
 /// periódica.
 class ConnectivityMonitor {
   ConnectivityMonitor({
@@ -78,7 +78,8 @@ class ConnectivityMonitor {
 
     _pollTimer = Timer.periodic(_pollInterval, (_) {
       final sinceLast = DateTime.now().difference(_lastCheck);
-      if (_current != ServiceAvailability.online || sinceLast >= _pollWhenOnline) {
+      if (_current != ServiceAvailability.online ||
+          sinceLast >= _pollWhenOnline) {
         unawaited(check());
       }
     });

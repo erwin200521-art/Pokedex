@@ -69,27 +69,30 @@ class CatalogSyncTask implements SyncTask {
       final meta = await _store.read(key);
       // Reanuda desde el cursor si quedó una ejecución incompleta; si el
       // catálogo estaba completo, es una actualización desde el principio.
-      var offset =
-          (meta != null && meta.status != SyncStatus.completed) ? meta.cursor : 0;
+      var offset = (meta != null && meta.status != SyncStatus.completed)
+          ? meta.cursor
+          : 0;
       await _store.markInProgress(key, cursor: offset);
       appLog('CatalogSync', 'inicio en offset=$offset (páginas de $_pageSize)');
 
       while (true) {
         final requestOffset = offset;
         final page = await _retry.run(
-          () => _remote.fetchCatalogPage(offset: requestOffset, limit: _pageSize),
+          () =>
+              _remote.fetchCatalogPage(offset: requestOffset, limit: _pageSize),
           isRetryable: (e) => e is RemoteException && e.isRetryable,
           onRetry: (attempt, delay, error) => appLog(
             'CatalogSync',
             'reintento $attempt/${_retry.maxAttempts} de offset=$requestOffset '
-            'en ${delay.inMilliseconds} ms (backoff) por: $error',
+                'en ${delay.inMilliseconds} ms (backoff) por: $error',
           ),
         );
 
         if (requestOffset == 0 && page.isEmpty) {
           // Una primera página vacía no es un catálogo válido: no se marca
           // como completado ni se pierde nada (OF-04).
-          throw const InvalidResponseException('La API devolvió un catálogo vacío');
+          throw const InvalidResponseException(
+              'La API devolvió un catálogo vacío');
         }
 
         final isLastPage = page.length < _pageSize;
@@ -103,7 +106,7 @@ class CatalogSyncTask implements SyncTask {
         appLog(
           'CatalogSync',
           'página guardada offset=$requestOffset (${page.length} Pokémon)'
-          '${isLastPage ? ' · catálogo completo' : ''}',
+              '${isLastPage ? ' · catálogo completo' : ''}',
         );
 
         if (isLastPage) return;
