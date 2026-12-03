@@ -166,4 +166,4 @@ Dos dimensiones independientes (§7.4): **disponibilidad** (`verifying | online 
 * [`docs/architecture.md`](docs/architecture.md) · [`docs/data-model.md`](docs/data-model.md) · [`docs/sync-flow.md`](docs/sync-flow.md) · [`docs/trivia.md`](docs/trivia.md)
 * Capturas (ENT-11): carpeta `docs/screenshots/` (catálogo, detalle, favoritos, trivia y el indicador en sus cuatro estados): **pendiente de tomar**.
 * ADR: [`0006`](docs/adr/0006-detalle-bajo-demanda-e-integridad.md) · [`0007`](docs/adr/0007-datos-de-usuario-separados.md) · [`0001`](docs/adr/0001-drift-fuente-de-verdad.md) · [`0002`](docs/adr/0002-riverpod.md) · [`0003`](docs/adr/0003-paginacion-y-sincronizacion.md) · [`0004`](docs/adr/0004-cliente-graphql-http.md) · [`0005`](docs/adr/0005-disponibilidad-real-del-servicio.md)
-* [`docs/demo-checklist.md`](docs/demo-checklist.md): guion para demostrar los escenarios PA del avance.
+
