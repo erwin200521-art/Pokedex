@@ -8,7 +8,7 @@ Proyecto Final de **Desarrollo de Aplicaciones Móviles** (PUCMM). Este reposito
 
 Pokédex móvil multiplataforma hecha con Flutter que consume la API GraphQL de PokeAPI con un modelo **Offline-First + Online-Preferred**: la interfaz siempre se construye desde una base SQLite local observable; cuando el servicio remoto está disponible, la app lo consulta, valida, guarda en transacción y la UI se actualiza sola por observación de la base.
 
-Alcance: estructura por features/capas, modelo local v2 (16 tablas), catálogo con paginación GraphQL sin duplicados, búsqueda/filtros/orden en SQLite, detalle bajo demanda con sobrescritura transaccional, favoritos, trivia offline, tarjeta compartible, Hero, tema claro/oscuro, verificación de integridad y documentación con ADR. Pruebas de aceptación: [`docs/demo-checklist.md`](docs/demo-checklist.md).
+Alcance: estructura por features/capas, modelo local v2 (16 tablas), catálogo con paginación GraphQL sin duplicados, búsqueda/filtros/orden en SQLite, detalle bajo demanda con sobrescritura transaccional, favoritos, trivia offline, tarjeta compartible, Hero, tema claro/oscuro, verificación de integridad y documentación con ADR.
 
 ## 2. Requisitos de ejecución
 
